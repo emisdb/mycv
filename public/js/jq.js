@@ -140,12 +140,36 @@ $(document).ready(function () {
             elevator.$column.find('.elevator-cell').each(function () {
                 $(this).find('.elevator-wrapper').remove();
             });
-            $nextCell.append($icon);
+//            $nextCell.append($icon);
+            animateMovement($icon, $nextCell, moveDirection);
 
             setTimeout(step, floorTime);
         };
 
         setTimeout(step, floorTime);
+    }
+
+    function animateMovement($elvtr, $nextDiv, direction) {
+        console.log(direction);
+        const stepDuration = 1000;
+
+        const outTop = direction > 0 ? '-40px' : '40px';
+        const inStart = direction > 0 ? '40px' : '-40px';
+
+        // Animate out
+        $elvtr.animate({ top: outTop }, stepDuration, () => {
+            // Temporarily hide to prevent flicker
+            $elvtr.hide();
+
+            // Move element to new parent
+            $elvtr.detach().appendTo($nextDiv);
+
+            // Immediately set position before showing
+            $elvtr.css({ top: inStart }).show();
+
+            // Animate in
+            $elvtr.animate({ top: '5px' }, stepDuration);
+        });
     }
 
     function getFloorLabel(floor) {

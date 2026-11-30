@@ -104,6 +104,7 @@ body {
     gap: 1px; /* space between icon and symbol */
     width: 40px; /* adjust as needed */
     height: 48px;
+    position: relative;
 
 }
 

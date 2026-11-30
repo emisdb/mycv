@@ -30,6 +30,7 @@
             <tr><th>Skype:</th><td><a href="skype:denis_emis">denis_emis</a></td><td></td></tr>
             <tr><th>Phone:</th><td>+7 (921) 942-8310</td><td><b>use WhatsApp or Telegram</b></td></tr>
             <tr><th>E - mail:</th><td><a href="mailto:dentsi@yahoo.com" >dentsi@yahoo.com</a></td><td></td></tr>
+            <tr><th>LinkedIn</th><td><a href="https://www.linkedin.com/in/denis-tsybulia" target="_blank">www.linkedin.com/in/denis-tsybulia</a></td><td></td></tr>
             <tr><th>Web-site</th><td><a href="http://www.emisdb.ru" target="_blank">www.emisdb.ru</a></td><td>corp.</td></tr>
         </table>
         </div>

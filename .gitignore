@@ -15,3 +15,8 @@ yarn-error.log
 /storage/logs/
 .idea/
 vendor/
+# Claude Code — local only
+.claude/projects/
+.claude/memory/
+.claude/scheduled_tasks.json
+.claude/settings.local.json
