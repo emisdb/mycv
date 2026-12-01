@@ -33,6 +33,21 @@
                     </x-nav-link>
                 </div>
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('admin.skills.index')" :active="request()->routeIs('admin.skills.*')">
+                        {{ __('Skills') }}
+                    </x-nav-link>
+                </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('admin.projects.index')" :active="request()->routeIs('admin.projects.*')">
+                        {{ __('Edit projects') }}
+                    </x-nav-link>
+                </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                    <x-nav-link :href="route('admin.home.index')" :active="request()->routeIs('admin.home.*')">
+                        {{ __('Edit home') }}
+                    </x-nav-link>
+                </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
                     <x-nav-link :href="route('logq')" :active="request()->is('logs/0') ">
                         {{ __('Queries') }}
                     </x-nav-link>
@@ -100,6 +115,15 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('admin.skills.index')" :active="request()->routeIs('admin.skills.*')">
+                {{ __('Skills') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('admin.projects.index')" :active="request()->routeIs('admin.projects.*')">
+                {{ __('Edit projects') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('admin.home.index')" :active="request()->routeIs('admin.home.*')">
+                {{ __('Edit home') }}
             </x-responsive-nav-link>
         </div>
 

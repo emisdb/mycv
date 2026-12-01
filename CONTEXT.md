@@ -67,6 +67,7 @@ It is intended as a practical source of truth for terminology and relationship d
 - Responsibilities:
   - Parse custom inline markup into structured blocks (badge/link/pop/list).
   - Resolve popup references by lookup in feed data.
+  - Home feed content (paragraphs + cards) is stored in git-tracked `resources/data/home.json`, read and written by `App\Services\HomeFeedService` (edited at `/admin/home`).
 
 ## Entity Catalog
 

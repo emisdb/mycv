@@ -1,6 +1,11 @@
 <?php
 
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\Admin\SkillController as AdminSkillController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\HomeController as AdminHomeController;
+use App\Http\Controllers\Admin\HomeCardController as AdminHomeCardController;
+use App\Http\Controllers\Admin\HomeParagraphController as AdminHomeParagraphController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Routing\Router;
 use App\Http\Controllers\MainController;
@@ -105,6 +110,19 @@ Route::controller(DictController::class)->middleware(['auth'])->group(function (
 });
 
 
+
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('skills', AdminSkillController::class)->except('show');
+    Route::resource('projects', AdminProjectController::class)->except('show');
+    Route::get('home', [AdminHomeController::class, 'index'])->name('home.index');
+    Route::prefix('home')->name('home.')->group(function () {
+        Route::resource('cards', AdminHomeCardController::class)->except(['index', 'show']);
+        Route::resource('paragraphs', AdminHomeParagraphController::class)->except(['index', 'show'])
+            ->where(['paragraph' => '[0-9]+']);
+        Route::post('paragraphs/{paragraph}/move', [AdminHomeParagraphController::class, 'move'])
+            ->whereNumber('paragraph')->name('paragraphs.move');
+    });
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

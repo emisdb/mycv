@@ -50,7 +50,7 @@ Note: several feeds hard-code topic IDs (`Projects::TYPE=28, TECH=30, SHORTS=29,
 ## 2. Public pages
 
 ### `/` — Home (`MainController@home` → `pages.indexx`)
-**No DB.** `FeedInterface` is bound to `App\Models\Feeds\Index` (AppServiceProvider), which returns a hard-coded array of experience cards (`exp.general`, `exp.php`, …) with dialog content. `DataParser` splits it into cards and dialogs.
+**No DB.** `FeedInterface` is bound to `App\Models\Feeds\Index` (AppServiceProvider), which reads `resources/data/home.json` (git-tracked) through `App\Services\HomeFeedService`: paragraphs of mini-markup and experience cards (`exp.general`, `exp.php`, …) with dialog content. `DataParser` splits it into cards and dialogs. Edited at `/admin/home` (auth).
 
 ### `/skills`, `/skills/{type}` — Skills (`Feeds\Skills` → `pages.skills`)
 1. Root topic `name='technology' AND topic_id IS NULL` (id 1); all descendant topic IDs via `TopicRepository::getSubIds`.
@@ -83,16 +83,17 @@ Example: project "Invento Labs" links skills (PHP@10, Laravel@10, MySQL@13…), 
 Same per-project shape as above for a single project (slides, job, client, techs).
 
 ### `/contact`, `/skill`, `/timeline`, `/team`, `/greet`, `/home`, `/appvue`, `/appjq`
-Static Blade views; no DB reads (Vue/jQuery views fetch from `/api/*`).
+Static Blade views; no DB reads. `/appvue` and `/appjq` are client-side elevator simulations and do not call `/api/*`. See [`endpoints.md`](endpoints.md) for full per-route detail.
 
 ### `/download/*.pdf`
 Files from `public/docs`; logged by `logFileDownload` middleware.
 
-## 3. JSON API (used by Vue/jQuery front-ends)
+## 3. JSON API (no in-repo consumer)
 
 | Route | Source |
 |---|---|
-| `/api/projs/{type?}`, `/api/v2/projs/{type?}`, `/api/indi`, `/api/team` | `projects` + `project_to_ideas` + ideas (same classification as Projects feed) |
+| `/api/projs/{type?}`, `/api/indi`, `/api/team` | `projects` + raw `ideas.topic` (filtered by topic 28 `team`/`individual`; not the Projects-feed shape) |
+| `/api/v2/projs/{type?}` | child topics of config path `index → project` (`IndexService`) |
 | `/api/proj/{id}`, `/api/proj/{id}/edit` | single project |
 | `/api/topics`, `/api/topic/{topic}`, `/api/tech/{topic}` | `topics` tree with ideas |
 | `/api/idea/{idea}` | single idea with links |
@@ -113,7 +114,8 @@ Files from `public/docs`; logged by `logFileDownload` middleware.
 
 ## 5. Adding content (cheat sheet)
 
-- **New skill:** insert `ideas` row in a topic under `technology` (1); optionally link an icon idea from topic 25 via `idea_to_idea(pidea_id=skill, cidea_id=icon)`; link to projects via `project_to_ideas` to get experience years.
+- **New skill:** use `/admin/skills/create` (auth). Manually: insert `ideas` row in a topic under `technology` (1); optionally link an icon idea from topic 25 via `idea_to_idea(pidea_id=skill, cidea_id=icon)`; link to projects via `project_to_ideas` to get experience years.
 - **New skill category:** add topic under 1 and an idea `name='sort', description=<order>` in it.
-- **New project:** insert `projects` (start/finish); create a topic under 22 or 23 with ideas (`name`, …) and sub-topics `slides`/`job`; link the project via `project_to_ideas` to: one idea of topic 28 (`team`/`individual`), one of topic 30 (tech), one idea in its own project topic, one idea in its client topic (under 31), and the skill ideas used.
+- **New project:** use `/admin/projects/create` (auth). Manually: insert `projects` (start/finish); create a topic under 22 or 23 with ideas (`name`, …) and sub-topics `slides`/`job`; link the project via `project_to_ideas` to: one idea of topic 28 (`team`/`individual`), one of topic 30 (tech), one idea in its own project topic, one idea in its client topic (under 31), and the skill ideas used.
+- **Home page text/cards:** use `/admin/home` (auth), or edit `resources/data/home.json`; commit the file either way.
 - **Translation/long text:** add `txts(idea_id, language_id=1, txt)`.
